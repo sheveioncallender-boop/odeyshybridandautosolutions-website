@@ -17,7 +17,7 @@ class WorkshopPortalCase(HttpCase):
         })
         cls.job = cls.env['odeys.job'].create({
             'partner_id': cls.owner.partner_id.id, 'vehicle_id': cls.vehicle.id,
-            'customer_concern': 'Portal QA', 'internal_notes': 'PRIVATE_STAFF_NOTE',
+            'odometer_in': 1000, 'customer_concern': 'Portal QA', 'internal_notes': 'PRIVATE_STAFF_NOTE',
         })
         cls.env['odeys.update'].create({
             'job_id': cls.job.id, 'name': 'PUBLIC_PROGRESS', 'body': 'Inspection underway',
