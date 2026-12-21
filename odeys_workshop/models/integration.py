@@ -69,6 +69,13 @@ class PosOrder(models.Model):
         for order in self:
             order.odeys_job_ids = order.lines.sale_order_origin_id.odeys_job_id
 
+    def _prepare_invoice_vals(self):
+        vals = super()._prepare_invoice_vals()
+        jobs = self.lines.sale_order_origin_id.odeys_job_id
+        if len(jobs) == 1:
+            vals['odeys_job_id'] = jobs.id
+        return vals
+
     def action_pos_order_paid(self):
         for order in self:
             if not order.is_refund:
