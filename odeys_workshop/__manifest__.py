@@ -1,7 +1,7 @@
 {
     'name': "Odey's — Workshop, Website & POS",
     'summary': 'Vehicle history, inspections, repair jobs, booking and customer progress',
-    'version': '19.0.1.1.1',
+    'version': '19.0.1.1.2',
     'author': 'Spxcorp Limited',
     'license': 'LGPL-3',
     'category': 'Services',

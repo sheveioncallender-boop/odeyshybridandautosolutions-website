@@ -19,7 +19,7 @@ def post_init_hook(env):
         return
     site = env.ref('website.default_website')
     company = site.company_id
-    with file_open(MODULE + '/static/src/img/logo.webp', 'rb') as f:
+    with file_open(MODULE + '/static/description/icon.jpg', 'rb') as f:
         logo = base64.b64encode(f.read())
     old = {'website_id': site.id, 'homepage_url': site.homepage_url or False,
            'name': site.name, 'logo': site.logo.decode() if isinstance(site.logo, bytes) else site.logo or False}
@@ -101,7 +101,7 @@ def _refresh_brand(env):
     site = env.ref('website.default_website')
     if not site.odeys_brand:
         return
-    with file_open(MODULE + '/static/src/img/logo.webp', 'rb') as source:
+    with file_open(MODULE + '/static/description/icon.jpg', 'rb') as source:
         logo = base64.b64encode(source.read())
     site.write({'logo': logo, 'favicon': logo})
     company = site.company_id
