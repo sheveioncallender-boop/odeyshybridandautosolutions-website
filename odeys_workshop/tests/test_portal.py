@@ -36,6 +36,11 @@ class WorkshopPortalCase(HttpCase):
 
     def test_customer_projection_and_ownership(self):
         self.authenticate(self.owner.login, 'isolated-ci-only')
+        account = self.url_open('/my/home')
+        self.assertEqual(account.status_code, 200)
+        self.assertIn('logo.webp', account.text)
+        self.assertNotIn('+1 555-555-5556', account.text)
+        self.assertNotIn('info@yourcompany.example.com', account.text)
         response = self.url_open('/my/garage/%s/status' % self.job.id)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['vehicle'], 'PORTALQA')
