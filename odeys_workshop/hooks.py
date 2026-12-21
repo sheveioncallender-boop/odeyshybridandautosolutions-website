@@ -19,7 +19,7 @@ def post_init_hook(env):
         return
     site = env.ref('website.default_website')
     company = site.company_id
-    with file_open(MODULE + '/static/src/img/brand-profile.jpg', 'rb') as f:
+    with file_open(MODULE + '/static/src/img/logo.webp', 'rb') as f:
         logo = base64.b64encode(f.read())
     old = {'website_id': site.id, 'homepage_url': site.homepage_url or False,
            'name': site.name, 'logo': site.logo.decode() if isinstance(site.logo, bytes) else site.logo or False}
@@ -34,13 +34,14 @@ def post_init_hook(env):
                        'phone': '+1 868 743-3228', 'email': 'Odellwattie@gmail.com',
                        'street': '90 Findhorn Road, Cocoyea', 'city': 'San Fernando',
                        'country_id': env.ref('base.tt').id})
+    _refresh_brand(env)
     _seed_demo(env['res.company'].with_company(company).env)
     params.set_param(SNAPSHOT, json.dumps(old))
 
 
 def _seed_demo(env):
     demo_env = env(context=dict(env.context, tracking_disable=True, mail_create_nosubscribe=True))
-    technician = env.user
+    technician = env.ref('base.user_admin')
     cases = [
         ('Alex — DEMO Customer', 'DEMO001', 'Toyota', 'Aqua', 'hybrid', 86420, ['service_hybrid_0', 'service_hybrid_1'], 'inspection', 'pos'),
         ('Jordan — DEMO Customer', 'DEMO002', 'Honda', 'Fit', 'mechanical', 112500, ['service_mechanical_4'], 'repair', 'invoice'),
@@ -93,3 +94,25 @@ def uninstall_hook(env):
         if site and site.homepage_url == '/odeys':
             site.write({'homepage_url': old['homepage_url'], 'name': old['name'], 'logo': old['logo'], 'odeys_brand': False})
         params.search([('key', '=', SNAPSHOT)]).unlink()
+
+
+def _refresh_brand(env):
+    """Apply the supplied official logo to this branded company's presentation."""
+    site = env.ref('website.default_website')
+    if not site.odeys_brand:
+        return
+    with file_open(MODULE + '/static/src/img/logo.webp', 'rb') as source:
+        logo = base64.b64encode(source.read())
+    site.write({'logo': logo, 'favicon': logo})
+    company = site.company_id
+    company.write({'logo': logo, 'primary_color': '#087eac', 'secondary_color': '#0c2130'})
+    if company.currency_id.name == 'TTD':
+        company.currency_id.write({'symbol': 'TTD$', 'position': 'before'})
+    env['pos.config'].search([('company_id', '=', company.id)]).write({
+        'receipt_footer': "Thank you for choosing Odey's.\nKeep this receipt with your service record.\nTrack progress in My Garage on our website.\nDEMO - sample services and prices\nDeveloped by Spxcorp Limited.",
+    })
+    for key in ('demo_job_0', 'demo_job_1', 'demo_job_2'):
+        job = env.ref(MODULE + '.' + key, raise_if_not_found=False)
+        if job and job.technician_id == env.ref('base.user_root'):
+            job.technician_id = env.ref('base.user_admin')
+            job.task_ids.write({'technician_id': env.ref('base.user_admin').id})

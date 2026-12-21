@@ -70,6 +70,7 @@ class Job(models.Model):
     release_reference = fields.Char('Handover / Signature Reference')
     customer_visible = fields.Boolean('Show in Customer Portal', default=True)
     is_demo = fields.Boolean(default=False, readonly=True)
+    invoice_ids = fields.One2many('account.move', 'odeys_job_id', string='Job Invoices')
     invoice_count = fields.Integer(compute='_compute_links')
     picking_count = fields.Integer(compute='_compute_links')
     pos_count = fields.Integer(compute='_compute_links')
@@ -95,10 +96,10 @@ class Job(models.Model):
         for job in self:
             job.hours_spent = sum(job.time_ids.mapped('hours'))
 
-    @api.depends('sale_order_id.invoice_ids', 'sale_order_id.picking_ids', 'sale_order_id.pos_order_line_ids', 'purchase_ids')
+    @api.depends('invoice_ids', 'sale_order_id.invoice_ids', 'sale_order_id.picking_ids', 'sale_order_id.pos_order_line_ids', 'purchase_ids')
     def _compute_links(self):
         for job in self:
-            job.invoice_count = len(job.sale_order_id.invoice_ids)
+            job.invoice_count = len(job.invoice_ids | job.sale_order_id.invoice_ids)
             job.picking_count = len(job.sale_order_id.picking_ids)
             job.pos_count = len(job.sale_order_id.sudo().pos_order_line_ids.order_id)
             job.purchase_count = len(job.purchase_ids)
@@ -247,7 +248,7 @@ class Job(models.Model):
 
     def action_invoices(self):
         self.ensure_one()
-        return self._open('account.move', self.sale_order_id.invoice_ids)
+        return self._open('account.move', self.invoice_ids | self.sale_order_id.invoice_ids)
 
     def action_pickings(self):
         self.ensure_one()

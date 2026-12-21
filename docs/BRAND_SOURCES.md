@@ -4,4 +4,4 @@ Public Facebook page supplied by the client: https://www.facebook.com/ALLHYBRIDS
 
 Observed 20 December 2026: **Odey's Hybrid And Auto Solutions Ltd**, telephone **(868) 743-3228**, email **Odellwattie@gmail.com**, Findhorn Road, San Fernando. Cover artwork shows **90 Findhorn Road, Cocoyea, San Fernando** and lists hybrid/battery, mechanical and detailing services. Auto body/paint workflow was explicitly requested by the user.
 
-The cover and profile artwork were downloaded from the supplied page. They are reproduced as client brand assets; Spxcorp does not claim ownership. No new AI imagery was generated. The source page labels its recent profile-image post as AI content; this is the business's existing supplied branding.
+The official logo was supplied directly by the user on 20 December 2026 as “WhatsApp Image 2026-12-20 at 9.53.31 AM.webp”. Its original bytes are used as `static/src/img/logo.webp` throughout the website, company documents, POS receipt and app icon. The earlier Facebook profile and cover artwork have been removed from the active build. No generated or redrawn logo is used.

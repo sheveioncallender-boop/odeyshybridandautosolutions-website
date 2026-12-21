@@ -16,3 +16,24 @@ patch(ReceiptHeader.prototype, {
         return [...refs.values()];
     },
 });
+
+import { ProductCard } from '@point_of_sale/app/components/product_card/product_card';
+import { usePos } from '@point_of_sale/app/hooks/pos_hook';
+import { formatCurrency } from '@web/core/currency';
+patch(ProductCard.prototype, {
+    setup() {
+        super.setup?.();
+        this.odeysPos = usePos();
+    },
+    get odeysDisplayPrice() {
+        const order = this.odeysPos.getOrder();
+        const product = this.props.product;
+        const tax = product.getTaxDetails({overridedValues: {
+            pricelist: order?.pricelist_id,
+            fiscalPosition: order?.fiscal_position_id,
+        }});
+        const amount = this.odeysPos.config.iface_tax_included === 'total'
+            ? tax.total_included : tax.total_excluded;
+        return formatCurrency(amount, this.odeysPos.config.currency_id.id);
+    },
+});

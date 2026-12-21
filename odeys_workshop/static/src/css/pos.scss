@@ -1,7 +1,12 @@
 .pos {--bs-primary: #087eac; --bs-primary-rgb: 8,126,172;}
 .pos .pos-topheader {background: #0c2130; color: #fff; border-bottom: 3px solid #16b9ed;}
 .pos .product-name {white-space: normal !important; line-height: 1.25;}
-.pos-receipt {color: #000; font-family: Arial,sans-serif;}
-.pos-receipt .pos-receipt-logo {max-height: 140px; max-width: 65%; object-fit: contain;}
+.pos-receipt {color: #000; font-family: Arial,sans-serif; overflow-wrap: anywhere;}
+.pos-receipt .pos-receipt-logo {max-height: 125px; max-width: 70%; object-fit: contain;}
 .ody-receipt-job {border-block: 1px dashed #000; padding: 8px 0; margin: 8px 0; text-align: center; font-size: 13px; break-inside: avoid;}
 @media print {.pos-receipt {width: 100% !important; max-width: 100%;} .ody-receipt-job {color: #000 !important;}}
+
+.pos-receipt .footer-powered-by {display:none;}
+
+.product .product-content {flex-direction:column;justify-content:center;width:100%;}
+.ody-product-price {display:block;text-align:center;font-weight:700;color:#075e82;padding:4px 0 7px;}
