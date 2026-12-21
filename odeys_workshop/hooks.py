@@ -29,12 +29,12 @@ def post_init_hook(env):
                                            'parent_id': site.menu_id.id, 'sequence': 20 + i})
         _remember(env, 'website_menu_%s' % i, menu)
     # The named demo company is configured without touching another company's identity.
-    if company.name == 'My Company':
+    if company.name in ('My Company', "Odey's Hybrid & Auto Solutions Ltd", "Odey's Hybrid and Auto Solutions"):
         company.write({'name': "Odey's Hybrid & Auto Solutions Ltd", 'logo': logo,
                        'phone': '+1 868 743-3228', 'email': 'Odellwattie@gmail.com',
                        'street': '90 Findhorn Road, Cocoyea', 'city': 'San Fernando',
                        'country_id': env.ref('base.tt').id})
-    _seed_demo(env.with_company(company))
+    _seed_demo(env['res.company'].with_company(company).env)
     params.set_param(SNAPSHOT, json.dumps(old))
 
 
