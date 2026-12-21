@@ -18,7 +18,9 @@ Module: Odey's — Workshop, Website & POS, version 19.0.1.1.2.
 
 Python syntax, XML parsing, manifest file references and asset existence checks pass locally. Integration signatures and QWeb targets were checked against official Odoo 19 source.
 
-The 17-case suite passed with zero failures and zero errors on commit 18810d5. The PDF-compatible logo revision is also verified through the live report output.
+The final 17-case suite passed with zero failures and zero errors on commit 4f7352a (GitHub Actions run 50702497379).
+
+Downloaded and visually checked the final live PDFs: the paid invoice fits one A4 page; the job card spans two A4 pages with repeated inspection headings, readable handover fields and the official logo on both pages. The year prints as 2020. The PDF-compatible logo is present in the native invoice download as well as the job-card report. The final portal header/footer contain the correct business identity and contact details.
 
 GitHub Actions installs the complete module in a fresh Odoo 19/PostgreSQL database and runs transaction and HTTP integration cases. Coverage includes registration normalization, inspection/approval/quality/handover gates, billing-route restrictions, estimate idempotency, company and customer ownership, unpublished update privacy, public pages, portal branding, app-icon loading and job-card rendering.
 
