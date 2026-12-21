@@ -29,6 +29,13 @@ class WorkshopCase(TransactionCase):
         job.action_record_approval()
         return job
 
+    def test_job_card_renders(self):
+        job = self.env.ref('odeys_workshop.demo_job_2')
+        html, _ = self.env['ir.actions.report']._render_qweb_html('odeys_workshop.report_job_card', res_ids=job.ids)
+        self.assertIn(b'DEMO003', html)
+        self.assertIn(b'Vehicle Job Card', html)
+        self.assertIn(b'Inspection', html)
+
     def test_app_icon_supported(self):
         module = self.env['ir.module.module'].search([('name', '=', 'odeys_workshop')])
         self.assertTrue(module.icon_image)
