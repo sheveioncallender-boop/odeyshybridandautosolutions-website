@@ -1,3 +1,5 @@
+import base64
+
 from odoo import Command
 from odoo.tests import TransactionCase, tagged
 from odoo.exceptions import UserError, ValidationError, AccessError
@@ -35,10 +37,13 @@ class WorkshopCase(TransactionCase):
         self.assertIn(b'DEMO003', html)
         self.assertIn(b'Vehicle Job Card', html)
         self.assertIn(b'Inspection', html)
+        self.assertNotIn(b'2,020', html)
 
     def test_app_icon_supported(self):
         module = self.env['ir.module.module'].search([('name', '=', 'odeys_workshop')])
         self.assertTrue(module.icon_image)
+        logo = base64.b64decode(self.env.company.logo)
+        self.assertTrue(logo.startswith((b'\xff\xd8', b'\x89PNG')), 'PDF logo must use a wkhtmltopdf-supported format')
 
     def test_registration_normalized(self):
         self.assertEqual(self.vehicle.registration, 'QA100')

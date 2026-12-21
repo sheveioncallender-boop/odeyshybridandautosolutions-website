@@ -8,13 +8,13 @@ Includes vehicle files, workshop job cards and inspections, booking requests, a 
 
 Connect this repository's `main` branch in the Odey's CloudPepper instance Addons. Update the repository, restart that instance, update the Odoo Apps List and install **Odey's — Workshop, Website & POS**. All required Community apps install as dependencies. Configure the company currency to TTD before loading or transacting with demonstration data.
 
-The first installation sets the default website homepage to `/odeys`, installs the official client-supplied logo, adds website menus and seeds three fictional vehicle jobs plus a sample booking. Upgrades retain edited prices and records. The identity is applied to the default demo company or the named Odey's company. The 1.1.0 migration updates its official logo and TTD display without reseeding edited records.
+The first installation sets the default website homepage to `/odeys`, installs the official client-supplied logo, adds website menus and seeds three fictional vehicle jobs plus a sample booking. Upgrades retain edited prices and records. The identity is applied to the default demo company or the named Odey's company. The 1.1.x migrations update the official logo, including a PDF-compatible image copy, and TTD display without reseeding edited records.
 
 ## Demo data
 
 24 service products in Hybrid, Mechanical, Bodywork and Detailing categories are available in POS. Amounts are illustrative; all products carry a **Demonstration Price** flag and explanatory sales description. No tax has been assumed for these sample products. Verify real prices, tax status and inclusions before customer use.
 
-Three fictional jobs show inspection, work in progress and ready for collection. Their registrations are `DEMO001`, `DEMO002` and `DEMO003`. They have quotations but no posted invoices, payments or completed sales. No messages are sent to real customers.
+Three fictional jobs show inspection, work in progress and ready for collection. Their registrations are `DEMO001`, `DEMO002` and `DEMO003`. Fresh installations seed quotations without transactions. The configured demo instance also contains a labelled POS test sale with a paid invoice and a separate back-office draft invoice; see `docs/VALIDATION.md`. No messages are sent to real customers.
 
 ## Operating flow
 
