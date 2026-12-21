@@ -1,0 +1,23 @@
+{
+    'name': "Odey's — Workshop, Website & POS",
+    'summary': 'Vehicle history, inspections, repair jobs, booking and customer progress',
+    'version': '19.0.1.0.0',
+    'author': 'Spxcorp Limited',
+    'license': 'LGPL-3',
+    'category': 'Services',
+    'depends': ['website', 'portal', 'sale_stock', 'sale_margin', 'purchase_stock', 'pos_sale'],
+    'data': ['security/security.xml', 'security/ir.model.access.csv',
+             'data/sequences.xml', 'data/catalog.xml', 'data/inspections.xml',
+             'views/workshop.xml', 'views/integration.xml', 'views/website.xml',
+             'report/job_card.xml'],
+    'assets': {
+        'web._assets_primary_variables': [('prepend', 'odeys_workshop/static/src/css/variables.scss')],
+        'web.assets_backend': ['odeys_workshop/static/src/css/backend.scss'],
+        'web.assets_frontend': ['odeys_workshop/static/src/css/website.scss', 'odeys_workshop/static/src/js/tracking.js'],
+        'point_of_sale._assets_pos': ['odeys_workshop/static/src/css/pos.scss', 'odeys_workshop/static/src/js/receipt.js', 'odeys_workshop/static/src/js/receipt.xml'],
+    },
+    'post_init_hook': 'post_init_hook',
+    'uninstall_hook': 'uninstall_hook',
+    'application': True,
+    'installable': True,
+}

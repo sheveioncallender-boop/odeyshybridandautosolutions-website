@@ -1,0 +1,31 @@
+name: Odoo 19 module validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  install-and-test:
+    runs-on: ubuntu-latest
+    container:
+      image: odoo:19.0
+      options: --user root
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: test-only-password
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and test workshop module
+        run: >-
+          odoo --db_host=postgres --db_user=odoo --db_password=test-only-password
+          -d odeys_ci --addons-path=/usr/lib/python3/dist-packages/odoo/addons,$GITHUB_WORKSPACE
+          -i odeys_workshop --without-demo=all --test-enable --test-tags /odeys_workshop
+          --stop-after-init --http-port=8069 --log-level=test
