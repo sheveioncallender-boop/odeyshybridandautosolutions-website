@@ -31,7 +31,7 @@ class WorkshopCase(TransactionCase):
 
     def test_job_card_renders(self):
         job = self.env.ref('odeys_workshop.demo_job_2')
-        html, _ = self.env['ir.actions.report']._render_qweb_html('odeys_workshop.report_job_card', res_ids=job.ids)
+        html, _ = self.env['ir.actions.report']._render_qweb_html('odeys_workshop.report_job_card', job.ids)
         self.assertIn(b'DEMO003', html)
         self.assertIn(b'Vehicle Job Card', html)
         self.assertIn(b'Inspection', html)
