@@ -182,7 +182,7 @@ class Job(models.Model):
         self.write({'state': 'approval'})
 
     def action_record_approval(self):
-        if not self.env.user.has_group('odeys_workshop.group_workshop_manager'):
+        if not self.env.su and not self.env.user.has_group('odeys_workshop.group_workshop_manager'):
             raise UserError(_('Only a workshop manager can record customer approval.'))
         for job in self:
             if job.state not in ('approval', 'parts', 'repair', 'quality', 'ready') or not job.sale_order_id:
