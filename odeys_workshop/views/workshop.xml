@@ -50,7 +50,7 @@
   <record id="action_inspections" model="ir.actions.act_window"><field name="name">Inspection Templates</field><field name="res_model">odeys.inspection.template</field><field name="view_mode">list,form</field></record>
   <record id="action_services" model="ir.actions.act_window"><field name="name">Workshop Services</field><field name="res_model">product.template</field><field name="view_mode">list,form</field><field name="domain">[('odeys_service','=',True)]</field><field name="context">{'default_type': 'service', 'default_available_in_pos': True, 'default_odeys_service': True}</field></record>
   <record id="action_reporting" model="ir.actions.act_window"><field name="name">Workshop Analysis</field><field name="res_model">odeys.job</field><field name="view_mode">pivot,graph,list,form</field></record>
-  <menuitem id="menu_root" name="Odey's Workshop" sequence="5" web_icon="odeys_workshop,static/src/img/logo.webp" groups="group_workshop_user"/>
+  <menuitem id="menu_root" name="Odey's Workshop" sequence="5" web_icon="odeys_workshop,static/description/icon.jpg" groups="group_workshop_user"/>
   <menuitem id="menu_jobs" name="Workshop" parent="menu_root" action="action_jobs" sequence="10"/>
   <menuitem id="menu_bookings" name="Bookings" parent="menu_root" action="action_bookings" sequence="20"/>
   <menuitem id="menu_vehicles" name="Vehicles" parent="menu_root" action="action_vehicles" sequence="30"/>

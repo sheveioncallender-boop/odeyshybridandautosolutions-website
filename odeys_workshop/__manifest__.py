@@ -5,7 +5,7 @@
     'author': 'Spxcorp Limited',
     'license': 'LGPL-3',
     'category': 'Services',
-    'icon': '/odeys_workshop/static/src/img/logo.webp',
+    'icon': '/odeys_workshop/static/description/icon.jpg',
     'depends': ['website', 'portal', 'sale_stock', 'sale_margin', 'purchase_stock', 'pos_sale'],
     'data': ['security/security.xml', 'security/ir.model.access.csv',
              'data/sequences.xml', 'data/catalog.xml', 'data/inspections.xml',

@@ -29,6 +29,10 @@ class WorkshopCase(TransactionCase):
         job.action_record_approval()
         return job
 
+    def test_app_icon_supported(self):
+        module = self.env['ir.module.module'].search([('name', '=', 'odeys_workshop')])
+        self.assertTrue(module.icon_image)
+
     def test_registration_normalized(self):
         self.assertEqual(self.vehicle.registration, 'QA100')
 
